@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="CineFlix.css">
+    <title>CineFlix</title>
+    
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">CineFlix</div>
+            <div class="search-bar">
+                <input type="text" placeholder="Buscar películas...">
+                <button>🔍</button>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Inicio</a></li>
+                <li><a href="#">Películas</a></li>
+                <li><a href="#">Series</a></li>
+                <li><a href="#">Estrenos</a></li>
+            </ul>
+        </div>
+    </header>
+    
+    <main>
+        <section class="hero">
+            <h1>El mejor cine en tu pantalla</h1>
+            <p>Disfruta de miles de películas y series en streaming sin restricciones. Actualizamos nuestro catálogo diariamente.</p>
+        </section>
+        
+        <div class="categories">
+            <div class="category active">Todos</div>
+            <div class="category">Acción</div>
+            <div class="category">Comedia</div>
+            <div class="category">Drama</div>
+            <div class="category">Terror</div>
+            <div class="category">Ciencia Ficción</div>
+            <div class="category">Aventura</div>
+            <div class="category">Animación</div>
+        </div>
+        
+        <div class="movies-container">
+            <h2 class="section-title">Películas Destacadas</h2>
+            <div class="movies-grid" id="featured-movies">
+                <!-- Las películas se cargarán dinámicamente -->
+            </div>
+            
+            <h2 class="section-title">Últimos Estrenos</h2>
+            <div class="movies-grid" id="latest-movies">
+                <!-- Las películas se cargarán dinámicamente -->
+            </div>
+        </div>
+    </main>
+    
+    <footer>
+        <div class="footer-content">
+            <div class="footer-links">
+                <a href="#">Sobre Nosotros</a>
+                <a href="#">Términos de Uso</a>
+                <a href="#">Políticas de Privacidad</a>
+                <a href="#">Contacto</a>
+            </div>
+            <p class="copyright">© 2025 CineFlix. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <!-- Modal para administrador 
+    <div id="admin-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" id="close-admin">&times;</span>
+            <h2>Panel de Administrador</h2>
+            <p>Ingrese los detalles de la nueva película:</p>
+            
+            <form class="admin-form" id="movie-form">
+                <div class="form-group">
+                    <label for="movie-title-input">Título de la Película:</label>
+                    <input type="text" id="movie-title-input" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="movie-year">Año:</label>
+                    <input type="number" id="movie-year" min="1900" max="2100" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="movie-genre">Género:</label>
+                    <select id="movie-genre" required>
+                        <option value="">Seleccionar género</option>
+                        <option value="Acción">Acción</option>
+                        <option value="Comedia">Comedia</option>
+                        <option value="Drama">Drama</option>
+                        <option value="Terror">Terror</option>
+                        <option value="Ciencia Ficción">Ciencia Ficción</option>
+                        <option value="Aventura">Aventura</option>
+                        <option value="Animación">Animación</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="movie-duration">Duración (minutos):</label>
+                    <input type="number" id="movie-duration" min="1" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="movie-description">Descripción:</label>
+                    <textarea id="movie-description" rows="5" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="movie-poster">Subir imagen del póster:</label>
+                    <input type="file" id="movie-poster" accept="image/*" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="movie-featured">¿Destacar en la página principal?</label>
+                    <select id="movie-featured">
+                        <option value="false">No</option>
+                        <option value="true">Sí</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="submit-btn">Publicar Película</button>
+            </form>
+        </div>
+    </div> -->
+    
+    <!-- Modal para ver detalles de película -->
+    <div id="movie-detail-modal" class="movie-modal">
+        <div class="movie-modal-content">
+            <div class="movie-details" id="movie-details-container">
+                <!-- Los detalles de la película se cargarán dinámicamente -->
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Datos de ejemplo para películas
+        const moviesSample = [
+            {
+                id: 1,
+                title: "Saint Catherine",
+                year: 2025,
+                genre: "Terror",
+                duration: 166,
+                description: "Una niña huérfana es rescatada por la policía en medio de un extraño ritual satánico y llevada al instituto Saint Catherine para jóvenes sin hogar. En este lugar poco convencional aprenderá nuevas",
+                poster: "http://localhost:3001/img/SaintCatherine.jpg",
+                featured: true
+            },
+            {
+                id: 2,
+                title: "Las Aventuras de Tommy",
+                year: 2018,
+                genre: "Animación",
+                duration: 180,
+                description: "Un gato llamado Blanket ha estado viviendo en un apartamento con su hijo, Cloak. Un día, Cloak decide salir de casa para descubrir el legendario paraíso de los gatos. Para encontrar a su hijo, Blanket tendrá que perder el miedo y reconciliarse con su pasado, aunque para ello contará con la ayuda de la gata Macaw.",
+                poster: "http://localhost:3001/img/Gatos.jpg",
+                featured: true
+            },
+            {
+                id: 3,
+                title: "10 Vidas",
+                year: 2024,
+                genre: "Animación",
+                duration: 127,
+                description: "Beckett es un gato mimado y egoísta que da por sentada la suerte que le ha tocado. Sin embargo, todo eso está a punto de cambiar cuando pierde por descuido su novena vida. Su tiempo se ha terminado y de pronto se encuentra a las puertas del cielo suplicándole al Guardián una última oportunidad para poder regresar a su perfecta y mundana vida. Desobedeciendo las indicaciones del Guardián, Becket escapa y regresa a la Tierra con otras nueve vidas pero, en esta ocasión, se reencarnará en un animal diferente en cada una de ellas (ratón, cucaracha, mofeta, perro, etc.).",
+                poster: "http://localhost:3001/img/10Vidas.jpg",
+                featured: true
+            },
+            {
+                id: 4,
+                title: "Los 4 Fantásticos y Silver Surfer",
+                year: 2024,
+                genre: "Animación",
+                duration: 110,
+                description: "Los Cuatro Fantásticos aprenden que no son los únicos seres con superpoderes en el universo cuando se enfrentan al poderoso Silver Surfer y al come planetas Galactus.",
+                poster: "http://localhost:3001/img/Fantastic.jpg",
+                featured: false
+            },
+            {
+                id: 5,
+                title: "Transformers 4: La Era de la Extinción",
+                year: 2014,
+                genre: "Acción",
+                duration: 158,
+                description: "La historia continúa años después de que Máximo Décimo Meridio tomó su venganza contra el emperador Cómodo.",
+                poster: "http://localhost:3001/img/Transformers.jpg",
+                featured: true
+            },
+            {
+                id: 6,
+                title: "Tarot de la Muerte",
+                year: 2017,
+                genre: "Terror",
+                duration: 119,
+                description: "Cuando un grupo de amigos viola imprudentemente la regla sagrada de las lecturas de Tarot -nunca usar la baraja de otra persona-, desatan sin saberlo un mal innombrable atrapado en las cartas malditas. Uno a uno, se enfrentan cara a cara con el destino y terminan en una carrera contra la muerte para escapar del futuro predicho en sus lecturas.",
+                poster: "http://localhost:3001/img/TarotMuerte.jpg",
+                video: "https://drive.google.com/file/d/1AwNz4zZdKhwdzsMbqsYdqWCjfNZhnRpQ/preview",
+                featured: false
+            },
+            {
+                id: 7,
+                title: "Una Jungla de Locura",
+                year: 2017,
+                genre: "Animación",
+                duration: 96,
+                description: "Maurice puede parecer un pingüino, pero es un verdadero tigre por dentro. Criado por una tigresa, es el más torpe maestro de Kung-Fu de todos. Él y sus amigos, los locos de la jungla, se propone mantener orden y justicia en la selva, como su madre hizo antes de él.",
+                poster: "http://localhost:3001/img/JunglaLocura.jpg",
+                featured: true
+            },
+            {
+                id: 8,
+                title: "Shrek 2",
+                year: 2004,
+                genre: "Animación",
+                duration: 138,
+                description: "Shrek y Fiona viajan al Reino de Muy Muy Lejano, donde los padres de Fiona son el Rey y la Reina, para celebrar su matrimonio. Cuando llegan, se dan cuenta de que no son tan bienvenidos como pensaban.",
+                poster: "http://localhost:3001/img/Shrek2.jpg",
+                featured: false
+            },
+            {
+                id: 9,
+                title: "Culpa tuya",
+                year: 2024,
+                genre: "Romance",
+                duration: 138,
+                description: "A pesar de los esfuerzos de sus padres por separarlos, el amor de Noah y Nick parece inquebrantable. Sin embargo, el trabajo y la universidad abren sus vidas a nuevas experiencias. Además, la aparición de una exnovia que busca venganza removerá los cimientos de su relación.",
+                poster: "http://localhost:3001/img/CulpaTuya.jpg",
+                featured: false
+            },
+            {
+                id: 10,
+                title: "Entrenando a Papá",
+                year: 2007,
+                genre: "Comedia",
+                duration: 138,
+                description: "Joe Kingman, jugador de fútbol americano, es un hombre soltero, famoso y millonario que lleva una vida de ensueño. Pero todo cambia repentinamente cuando descubre que tiene una hija de 7 años. Ahora, justamente en el momento más importante de su carrera, tiene que ingeniárselas para compatibilizar entrenamientos, fiestas y citas con la responsabilidad de ser padre.",
+                poster: "http://localhost:3001/img/EntrenandoPapá.jpg",
+                featured: false
+            },
+            {
+                id: 11,
+                title: "Paranorman",
+                year: 2012,
+                genre: "Animación",
+                duration: 138,
+                description: "En la ciudad de Blithe Hollow, Norman Babcock es un niño que puede hablar con los muertos, pero nadie más que su excéntrico nuevo amigo, Neil, cree que su habilidad es real. Un día, el tío excéntrico de Norman le dice que debe realizar un importante ritual anual para proteger a la ciudad de una maldición lanzada por una bruja condenada hace siglos. Eventualmente, Norman decide cooperar, pero las cosas no van según el plan. Ahora, una tormenta mágica de la bruja amenaza a Blithe Hollow cuando los malditos muertos se elevan. Junto con nuevos compañeros inesperados, Norman lucha por salvar su ciudad, sólo para descubrir la horrible verdad de la maldición. Con esa visión, Norman debe resolver la crisis para bien como sólo él puede.",
+                poster: "http://localhost:3001/img/Paranorman.jpg",
+                video: "https://drive.google.com/file/d/1equF7SmhXdUWcvpEKmGl4gVpwmHU799V/preview",
+                featured: false
+            },
+            {
+                id: 12,
+                title: "Formula Vody",
+                year: 2025,
+                genre: "Animación",
+                duration: 96,
+                description: "Dana va en busca de su padre, un científico que ha inventado una máquina capaz de resolver un problema crucial: la escasez de agua potable. En su búsqueda, contará con la ayuda de un auténtico circo ambulante.",
+                poster: "http://localhost:3001/img/FormulaVody.jpg",
+                video: "https://drive.google.com/file/d/1gNkbQbOWd7FEuMVhABC1opq4796N8IYU/preview"
+            }, 
+            {
+                id: 13,
+                title: "Capitán América: Un nuevo mundo",
+                year: 2025,
+                genre: "Acción",
+                duration: 140,
+                description: "Tras reunirse con el recientemente electo presidente de los Estados Unidos Thaddeus Ross, Sam se encuentra en medio de un conflicto internacional. Debe descubrir la razón de un nefasto complot mundial antes de que el verdadero artífice detrás del mismo haga que el mundo entero entre en caos.",
+                poster: "http://localhost:3001/img/CapitanAmerica.jpg",
+            },
+            {
+                id: 14,
+                title: "Brightburn: Hijo de la oscuridad",
+                year: 2019,
+                genre: "Ciencia Ficción",
+                duration: 91,
+                description: "¿Qué pasaría si un niño de otro mundo llegara a la Tierra y en lugar de convertirse en un héroe se transformara en algo mucho más siniestro?",
+                poster: "http://localhost:3001/img/Brightburn.jpg",
+                video: "https://drive.google.com/file/d/1EFlfdcWYaQsI_mi2_C8c8QpgiQ2YVl5z/preview"
+            },  
+            {
+                id: 15,
+                title: "Watchmen",
+                year: 2009,
+                genre: "Ciencia Ficción",
+                duration: 163,
+                description: "En 1985, donde existen antiguos superhéroes, el asesinato de un colega empuja al vigilante activo Rorschach a realizar su propia investigación, descubriendo algo que podría cambiar por completo el curso de la historia tal y como la conocemos.",
+                poster: "http://localhost:3001/img/Watchmen.jpg",
+                video: "https://drive.google.com/file/d/17TMo8q90jAz5iy3zYurz8Pp_G9rVZkjT/preview"
+            },  
+            {
+                id: 16,
+                title: "The Ritual",
+                year: 2017,
+                genre: "Ciencia Ficción",
+                duration: 78,
+                description: "En 1985, donde existen antiguos superhéroes, el asesinato de un colega empuja al vigilante activo Rorschach a realizar su propia investigación, descubriendo algo que podría cambiar por completo el curso de la historia tal y como la conocemos.",
+                poster: "http://localhost:3001/img/TheRitual.png",
+                video: "https://drive.google.com/file/d/1YiH_DBajaphmJxlEYY4FtCoyBjtH1WpB/preview"
+            },  
+            {
+                id: 17,
+                title: "Ratatouille",
+                year: 2007,
+                genre: "Animación",
+                duration: 110,
+                description: "Remy, una simpática rata, sueña en convertirse en un chef que pueda crear sus obras culinarias a su gusto. Pero cuando termina en la alcantarilla debajo de uno de los mejores restaurantes de París, el Roedor Gourmet, se encuentra en el lugar ideal para hacer realidad su sueño.",
+                poster: "http://localhost:3001/img/Ratatouille.jpg",
+                video: ""
+            },  
+        ];
+        
+        // Función para cargar las películas en la página
+        function loadMovies() {
+            const featuredMoviesContainer = document.getElementById('featured-movies');
+            const latestMoviesContainer = document.getElementById('latest-movies');
+            
+            featuredMoviesContainer.innerHTML = '';
+            latestMoviesContainer.innerHTML = '';
+            
+            // Cargar películas destacadas
+            moviesSample.filter(movie => movie.featured).forEach(movie => {
+                featuredMoviesContainer.appendChild(createMovieCard(movie));
+            });
+            
+            // Cargar últimos estrenos (ordena por año y muestra los más recientes)
+
+            moviesSample
+            .sort((a, b) => b.year - a.year)
+            .forEach(movie => {
+            latestMoviesContainer.appendChild(createMovieCard(movie));
+            });
+        }
+        
+        // Función para crear una tarjeta de película
+        function createMovieCard(movie) {
+            const movieCard = document.createElement('div');
+            movieCard.className = 'movie-card';
+            movieCard.setAttribute('data-id', movie.id);
+            
+            movieCard.innerHTML = `
+                <img src="${movie.poster}" alt="${movie.title}" class="movie-poster">
+                <div class="movie-info">
+                    <h3 class="movie-title">${movie.title}</h3>
+                    <div class="movie-meta">
+                        <span>${movie.year}</span>
+                        <span>${movie.duration} min</span>
+                    </div>
+                </div>
+            `;
+            
+            // Agregar evento click para abrir el modal de detalles
+            movieCard.addEventListener('click', () => openMovieDetails(movie));
+            
+            return movieCard;
+        }
+        
+        function openMovieDetails(movie) {
+    const movieModal = document.getElementById('movie-detail-modal');
+    const movieDetailsContainer = document.getElementById('movie-details-container');
+    
+    movieDetailsContainer.innerHTML = `
+        <div class="movie-header">
+            <span class="movie-close" id="close-movie-details">&times;</span>
+            <h1 class="movie-title-large">${movie.title}</h1>
+            <div class="movie-meta-large">
+                <span>${movie.year}</span>
+                <span>${movie.duration} min</span>
+                <span>${movie.genre}</span>
+            </div>
+        </div>
+        <div class="movie-body">
+            <p class="movie-description">${movie.description}</p>
+            <button class="play-btn">▶ Reproducir</button>
+            <div class="movie-player" style="display: none;">
+<iframe 
+  id="movieVideo" 
+  width="100%" 
+  height="500" 
+  src="${movie.video}" 
+  allow="autoplay" 
+  allowfullscreen>
+</iframe>
+
+            </div>
+        </div>
+    `;
+
+    // Mostrar el modal
+    movieModal.style.display = 'block';
+
+    // Activar botón reproducir
+    const playBtn = movieDetailsContainer.querySelector('.play-btn');
+    const moviePlayer = movieDetailsContainer.querySelector('.movie-player');
+    const video = movieDetailsContainer.querySelector('#movieVideo');
+
+    playBtn.addEventListener('click', () => {
+        moviePlayer.style.display = 'block';
+        video.play();
+    });
+
+    // Cerrar modal
+    const closeBtn = document.getElementById('close-movie-details');
+    closeBtn.addEventListener('click', () => {
+        movieModal.style.display = 'none';
+        video.pause();
+        video.currentTime = 0;
+    });
+}
+
+        
+        // Funciones para el modal de administrador
+        function openAdminModal() {
+            document.getElementById('admin-modal').style.display = 'block';
+        }
+        
+        function closeAdminModal() {
+            document.getElementById('admin-modal').style.display = 'none';
+        }
+        
+        // Función para agregar una nueva película
+        function addMovie(event) {
+            event.preventDefault();
+            
+            // Obtener valores del formulario
+            const newMovie = {
+                id: moviesSample.length + 1,
+                title: document.getElementById('movie-title-input').value,
+                year: parseInt(document.getElementById('movie-year').value),
+                genre: document.getElementById('movie-genre').value,
+                duration: parseInt(document.getElementById('movie-duration').value),
+                description: document.getElementById('movie-description').value,
+                poster: document.getElementById('movie-poster').value || '/api/placeholder/180/250',
+                featured: document.getElementById('movie-featured').value === 'true'
+            };
+            
+            // Agregar la película a la lista
+            moviesSample.push(newMovie);
+            
+            // Recargar las películas en la página
+            loadMovies();
+            
+            // Cerrar el modal y limpiar el formulario
+            closeAdminModal();
+            document.getElementById('movie-form').reset();
+            
+            // Mostrar confirmación
+            alert(`¡Película "${newMovie.title}" agregada con éxito!`);
+        }
+        
+        // Inicializar la página
+        document.addEventListener('DOMContentLoaded', () => {
+            // Cargar películas
+            loadMovies();
+            
+            // Event listeners para el modal de administrador
+            document.getElementById('admin-button').addEventListener('click', openAdminModal);
+            document.getElementById('close-admin').addEventListener('click', closeAdminModal);
+            document.getElementById('movie-form').addEventListener('submit', addMovie);
+            
+            // Event listener para categorías
+            document.querySelectorAll('.category').forEach(category => {
+                category.addEventListener('click', function() {
+                    // Remover clase activa de todas las categorías
+                    document.querySelectorAll('.category').forEach(cat => {
+                        cat.classList.remove('active');
+                    });
+                    
+                    // Agregar clase activa a la categoría seleccionada
+                    this.classList.add('active');
+                    
+                    // Aquí iría la lógica para filtrar películas por categoría
+                    // Por ahora solo es visual
+                });
+            });
+            
+            // Cerrar modales al hacer click fuera de ellos
+            window.addEventListener('click', (event) => {
+                const adminModal = document.getElementById('admin-modal');
+                const movieModal = document.getElementById('movie-detail-modal');
+                
+                if (event.target === adminModal) {
+                    adminModal.style.display = 'none';
+                }
+                
+                if (event.target === movieModal) {
+                    movieModal.style.display = 'none';
+                }
+            });
+        });
+    </script>
+
+<script>
+    fetch('http://localhost:3001/api/peliculas')
+      .then(response => response.json())
+      .then(data => {
+        const contenedor = document.getElementById('peliculas');
+        data.forEach(pelicula => {
+          const div = document.createElement('div');
+          div.innerHTML = `
+            <h3>${pelicula.titulo}</h3>
+            <img src="${pelicula.imagen}" alt="${pelicula.titulo}" width="200">
+          `;
+          contenedor.appendChild(div);
+        });
+      })
+      .catch(error => console.error("Error al cargar las películas:", error));
+  </script>
+  
+  <script>
+    fetch('Peliculas.json')
+      .then(res => res.json())
+      .then(data => console.log(data));
+  </script>
+
+</body>
+</html>
